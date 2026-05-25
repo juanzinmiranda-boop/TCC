@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Study • Organização Inteligente</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+        
+        :root {
+            --primary: 139 92 246;
+        }
+        
+        .glass {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .dark .glass {
+            background: rgba(15, 23, 42, 0.85);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 15px rgb(139 92 246);
+        }
+        
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+        
+        .nav-link {
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link.active {
+            background: rgba(139, 92, 246, 0.15);
+            border-left: 4px solid rgb(139 92 246);
+        }
+        
+        .pomodoro-circle {
+            transition: stroke-dashoffset 0.3s ease;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 font-inter dark">
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="min-h-screen gradient-bg flex items-center justify-center relative overflow-hidden">
+        <!-- Background Animation -->
+        <div class="absolute inset-0 bg-[radial-gradient(at_50%_30%,rgba(139,92,246,0.15),transparent)]"></div>
+        <div class="absolute inset-0 opacity-30">
+            <div class="absolute top-20 left-20 w-96 h-96 bg-violet-500 rounded-full blur-3xl animate-pulse"></div>
+            <div class="absolute bottom-20 right-20 w-96 h-96 bg-blue-500 rounded-full blur-3xl animate-pulse delay-1000"></div>
+        </div>
+
+        <div class="max-w-md w-full mx-4 z-10">
+            <!-- Logo -->
+            <div class="flex items-center justify-center gap-3 mb-10">
+                <div class="w-12 h-12 bg-gradient-to-br from-violet-500 to-blue-500 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-3xl text-white"></i>
+                </div>
+                <h1 class="text-4xl font-bold tracking-tighter text-white" style="font-family: 'Space Grotesk', sans-serif;">Nexus<span class="text-violet-400">Study</span></h1>
+            </div>
+
+            <div class="glass rounded-3xl p-10 shadow-2xl">
+                <h2 class="text-3xl font-semibold mb-2 text-center">Bem-vindo de volta</h2>
+                <p class="text-slate-400 text-center mb-8">Continue sua jornada de excelência</p>
+                
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" id="login-email" 
+                               class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition-colors"
+                               placeholder="seu@email.com" required>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Senha</label>
+                        <input type="password" id="login-password"
+                               class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition-colors"
+                               placeholder="••••••••" required>
+                    </div>
+                    
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 accent-violet-500">
+                            <span>Lembrar-me</span>
+                        </label>
+                        <a href="#" onclick="showForgotPassword()" class="text-violet-400 hover:text-violet-300">Esqueci a senha</a>
+                    </div>
+                    
+                    <button type="button" onclick="login()"
+                            class="w-full bg-gradient-to-r from-violet-500 to-blue-600 hover:from-violet-600 hover:to-blue-700 text-white font-semibold py-4 rounded-2xl transition-all active:scale-95">
+                        Entrar
+                    </button>
+                </form>
+                
+                <!-- Social Login -->
+                <div class="mt-8">
+                    <div class="relative">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-slate-700"></div>
+                        </div>
+                        <div class="relative flex justify-center text-xs uppercase tracking-widest text-slate-500">
+                            <span class="bg-slate-900 px-4">ou continue com</span>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-4 mt-6">
+                        <button onclick="socialLogin('google')" 
+                                class="glass hover:bg-slate-800 flex items-center justify-center gap-3 py-4 rounded-2xl transition-colors">
+                            <i class="fa-brands fa-google text-red-500"></i>
+                            <span class="text-sm font-medium">Google</span>
+                        </button>
+                        <button onclick="socialLogin('github')" 
+                                class="glass hover:bg-slate-800 flex items-center justify-center gap-3 py-4 rounded-2xl transition-colors">
+                            <i class="fa-brands fa-github"></i>
+                            <span class="text-sm font-medium">GitHub</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-8 text-sm">
+                    <span class="text-slate-400">Não tem conta?</span>
+                    <a href="#" onclick="showRegisterPage()" class="text-violet-400 hover:text-violet-300 ml-1 font-medium">Criar conta gratuita</a>
+                </div>
+            </div>
+            
+            <p class="text-center text-slate-500 text-xs mt-8">"A disciplina é a ponte entre metas e conquistas."</p>
+        </div>
+    </div>
+
+    <!-- REGISTER PAGE -->
+    <div id="register-page" class="hidden min-h-screen gradient-bg flex items-center justify-center">
+        <div class="max-w-md w-full mx-4">
+            <div class="glass rounded-3xl p-10">
+                <h2 class="text-3xl font-semibold mb-2 text-center">Criar conta</h2>
+                <p class="text-slate-400 text-center mb-8">Comece sua jornada de alto desempenho</p>
+                
+                <form id="register-form" class="space-y-6">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Nome</label>
+                            <input type="text" class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Sobrenome</label>
+                            <input type="text" class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition-colors">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Email</label>
+                        <input type="email" class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition-colors">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium mb-2">Senha</label>
+                        <input type="password" class="w-full bg-slate-900/70 border border-slate-700 rounded-2xl px-5 py-4 focus:outline-none focus:border-violet-500 transition-colors">
+                    </div>
+                    
+                    <button type="button" onclick="register()"
+                            class="w-full bg-gradient-to-r from-violet-500 to-blue-600 hover:from-violet-600 hover:to-blue-700 text-white font-semibold py-4 rounded-2xl transition-all active:scale-95">
+                        Criar conta
+                    </button>
+                </form>
+                
+                <div class="text-center mt-6">
+                    <a href="#" onclick="showLoginPage()" class="text-violet-400 hover:text-violet-300 text-sm">Já tenho conta →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="main-app" class="hidden min-h-screen bg-slate-950 flex">
+        <!-- SIDEBAR -->
+        <div class="w-72 bg-slate-900 border-r border-slate-800 flex flex-col h-screen fixed">
+            <!-- Logo -->
+            <div class="p-6 border-b border-slate-800 flex items-center gap-3">
+                <div class="w-9 h-9 bg-gradient-to-br from-violet-500 to-blue-500 rounded-2xl flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-2xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold tracking-tighter" style="font-family: 'Space Grotesk', sans-serif;">NexusStudy</h1>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="flex-1 overflow-y-auto py-6 px-3">
+                <nav class="space-y-1">
+                    <a href="#" onclick="navigateTo('dashboard')" class="nav-link active flex items-center gap-3 px-6 py-4 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-house w-5"></i>
+                        <span>Dashboard</span>
+                    </a>
+                    <a href="#" onclick="navigateTo('subjects')" class="nav-link flex items-center gap-3 px-6 py-4 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-book w-5"></i>
+                        <span>Matérias</span>
+                    </a>
+                    <a href="#" onclick="navigateTo('tasks')" class="nav-link flex items-center gap-3 px-6 py-4 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-list-check w-5"></i>
+                        <span>Tarefas & Metas</span>
+                    </a>
+                    <a href="#" onclick="navigateTo('calendar')" class="nav-link flex items-center gap-3 px-6 py-4 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-calendar w-5"></i>
+                        <span>Calendário</span>
+                    </a>
+                    <a href="#" onclick="navigateTo('pomodoro')" class="nav-link flex items-center gap-3 px-6 py-4 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-timer w-5"></i>
+                        <span>Pomodoro</span>
+                    </a>
+                    <a href="#" onclick="navigateTo('notes')" class="nav-link flex items-center gap-3 px-6 py-4 rounded-2xl text-sm font-medium">
+                        <i class="fa-solid fa-note-sticky w-5"></i>
+                        <span>Anotações</span>
+                    </a>
+                </nav>
+            </div>
+            
+            <!-- User bottom -->
+            <div class="p-6 border-t border-slate-800">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 bg-gradient-to-br from-purple-400 to-pink-400 rounded-2xl flex items-center justify-center text-lg font-bold">JP</div>
+                    <div>
+                        <div class="font-medium">Juan Pedro</div>
+                        <div class="text-xs text-slate-400">Nível 12 • Mestre</div>
+                    </div>
+                </div>
+                
+                <button onclick="toggleTheme()" class="mt-6 w-full flex items-center justify-center gap-2 text-sm py-3 rounded-2xl hover:bg-slate-800 transition-colors">
+                    <i class="fa-solid fa-moon"></i>
+                    <span>Modo Escuro</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- CONTENT AREA -->
+        <div class="ml-72 flex-1 p-8 overflow-auto" style="height: 100vh;">
+            
+            <!-- DASHBOARD -->
+            <div id="dashboard-content">
+                <div class="flex justify-between items-center mb-10">
+                    <div>
+                        <h1 class="text-4xl font-semibold tracking-tight">Bom dia, Juan Pedro 👋</h1>
+                        <p class="text-slate-400">Segunda-feira, 25 de Maio de 2026</p>
+                    </div>
+                    
+                    <div class="flex items-center gap-4">
+                        <div onclick="toggleNotifications()" class="relative cursor-pointer w-11 h-11 glass rounded-2xl flex items-center justify-center hover:bg-slate-800">
+                            <i class="fa-solid fa-bell"></i>
+                            <span class="absolute -top-1 -right-1 w-5 h-5 bg-red-500 text-white text-[10px] flex items-center justify-center rounded-full">3</span>
+                        </div>
+                        <div class="w-11 h-11 bg-slate-700 rounded-2xl"></div>
+                    </div>
+                </div>
+                
+                <!-- STATS ROW -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-10">
+                    <div class="glass rounded-3xl p-6 card-hover">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="text-sm text-slate-400">Horas estudadas hoje</p>
+                                <p class="text-5xl font-bold mt-2">6.5</p>
+                            </div>
+                            <i class="fa-solid fa-clock text-4xl text-violet-400"></i>
+                        </div>
+                        <div class="mt-4 h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full w-[82%] bg-gradient-to-r from-violet-400 to-blue-400"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass rounded-3xl p-6 card-hover">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="text-sm text-slate-400">Tarefas concluídas</p>
+                                <p class="text-5xl font-bold mt-2">14</p>
+                            </div>
+                            <i class="fa-solid fa-check-circle text-4xl text-emerald-400"></i>
+                        </div>
+                        <p class="text-emerald-400 text-sm mt-4">+4 desde ontem</p>
+                    </div>
+                    
+                    <div class="glass rounded-3xl p-6 card-hover">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="text-sm text-slate-400">Streak atual</p>
+                                <p class="text-5xl font-bold mt-2">12</p>
+                            </div>
+                            <i class="fa-solid fa-fire text-4xl text-orange-400"></i>
+                        </div>
+                        <p class="text-orange-400 text-sm mt-4">Recorde: 27 dias</p>
+                    </div>
+                    
+                    <div class="glass rounded-3xl p-6 card-hover">
+                        <div class="flex justify-between">
+                            <div>
+                                <p class="text-sm text-slate-400">Precisão</p>
+                                <p class="text-5xl font-bold mt-2">94%</p>
+                            </div>
+                            <i class="fa-solid fa-chart-line text-4xl text-sky-400"></i>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- MAIN CONTENT -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                    <!-- POMODORO WIDGET -->
+                    <div class="lg:col-span-5 glass rounded-3xl p-8">
+                        <h3 class="text-lg font-semibold mb-6 flex items-center gap-2">
+                            <i class="fa-solid fa-timer"></i> Pomodoro
+                        </h3>
+                        <div class="flex flex-col items-center">
+                            <svg class="w-48 h-48" viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="85" fill="none" stroke="#334155" stroke-width="12"/>
+                                <circle id="pomo-progress" cx="100" cy="100" r="85" fill="none" 
+                                        stroke="url(#gradient)" stroke-width="12" stroke-dasharray="534" stroke-dashoffset="120"
+                                        stroke-linecap="round" transform="rotate(-90 100 100)"/>
+                                <defs>
+                                    <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#8b5cf6"/>
+                                        <stop offset="100%" stop-color="#3b82f6"/>
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                            <div class="text-center -mt-20">
+                                <div id="pomo-time" class="text-7xl font-bold tabular-nums">25:00</div>
+                                <div class="text-slate-400">Foco • Sessão 3/4</div>
+                            </div>
+                            <div class="flex gap-4 mt-10">
+                                <button onclick="togglePomodoro()" id="pomo-btn"
+                                        class="px-8 py-4 bg-violet-600 hover:bg-violet-700 rounded-2xl font-medium flex items-center gap-2">
+                                    <i class="fa-solid fa-play"></i> INICIAR
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- TODAY AGENDA -->
+                    <div class="lg:col-span-7 glass rounded-3xl p-8">
+                        <div class="flex justify-between mb-6">
+                            <h3 class="text-lg font-semibold">Hoje</h3>
+                            <button onclick="addTask()" class="text-violet-400 hover:text-violet-300 flex items-center gap-1 text-sm">
+                                <i class="fa-solid fa-plus"></i> Nova tarefa
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-3" id="today-tasks">
+                            <!-- JS populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OTHER PAGES (hidden by default) -->
+            <div id="subjects-content" class="hidden">
+                <h1 class="text-4xl font-semibold mb-8">Minhas Matérias</h1>
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+                    <div class="glass rounded-3xl p-6 card-hover cursor-pointer">
+                        <div class="h-2 bg-blue-500 rounded mb-6"></div>
+                        <h4 class="font-semibold text-xl">Matemática</h4>
+                        <p class="text-slate-400 text-sm">12 aulas • 68% completo</p>
+                    </div>
+                    <!-- Add more subjects similarly -->
+                </div>
+            </div>
+            
+            <!-- You can expand other sections similarly -->
+            
+        </div>
+    </div>
+
+    <!-- NOTIFICATIONS PANEL -->
+    <div id="notifications-panel" class="hidden fixed right-8 top-8 w-96 glass rounded-3xl p-6 shadow-2xl z-50">
+        <h4 class="font-semibold mb-4">Notificações</h4>
+        <div class="space-y-4 text-sm">
+            <div class="flex gap-4">
+                <div class="text-emerald-400">✓</div>
+                <div>
+                    <p>Meta semanal de Matemática atingida!</p>
+                    <p class="text-xs text-slate-500">Agora há pouco</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded
+        
+        let currentPage = 'dashboard';
+        let isDark = true;
+        let pomodoroInterval = null;
+        let pomodoroTime = 25 * 60;
+        let isRunning = false;
+        
+        function showLoginPage() {
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('register-page').classList.add('hidden');
+            document.getElementById('main-app').classList.add('hidden');
+        }
+        
+        function showRegisterPage() {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('register-page').classList.remove('hidden');
+        }
+        
+        function login() {
+            document.getElementById('login-page').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('hidden');
+            loadDashboardData();
+        }
+        
+        function register() {
+            alert("Conta criada com sucesso! (Simulação)");
+            login();
+        }
+        
+        function socialLogin(provider) {
+            alert(`Login com ${provider} simulado!`);
+            login();
+        }
+        
+        function showForgotPassword() {
+            alert("Link de recuperação enviado para seu email (Simulação)");
+        }
+        
+        function navigateTo(page) {
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('onclick').includes(page)) {
+                    link.classList.add('active');
+                }
+            });
+            
+            document.getElementById('dashboard-content').classList.add('hidden');
+            document.getElementById('subjects-content').classList.add('hidden');
+            // Add other pages as needed
+            
+            if(page === 'dashboard') {
+                document.getElementById('dashboard-content').classList.remove('hidden');
+            } else if(page === 'subjects') {
+                document.getElementById('subjects-content').classList.remove('hidden');
+            }
+        }
+        
+        function toggleTheme() {
+            isDark = !isDark;
+            if(!isDark) {
+                document.documentElement.classList.remove('dark');
+            } else {
+                document.documentElement.classList.add('dark');
+            }
+        }
+        
+        function toggleNotifications() {
+            const panel = document.getElementById('notifications-panel');
+            panel.classList.toggle('hidden');
+        }
+        
+        function loadDashboardData() {
+            // Populate today's tasks
+            const tasksHTML = `
+                <div class="flex items-center justify-between glass rounded-2xl p-5">
+                    <div class="flex items-center gap-4">
+                        <input type="checkbox" class="w-6 h-6 accent-violet-500">
+                        <div>
+                            <p class="font-medium">Revisão de Cálculo Integral</p>
+                            <p class="text-xs text-slate-400">14:30 • 50 minutos</p>
+                        </div>
+                    </div>
+                    <span class="text-xs bg-amber-400/10 text-amber-400 px-4 py-1.5 rounded-2xl">Alta</span>
+                </div>
+                
+                <div class="flex items-center justify-between glass rounded-2xl p-5">
+                    <div class="flex items-center gap-4">
+                        <input type="checkbox" class="w-6 h-6 accent-violet-500">
+                        <div>
+                            <p class="font-medium">Exercícios de Física - Ondas</p>
+                            <p class="text-xs text-slate-400">17:00 • 1 hora</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('today-tasks').innerHTML = tasksHTML;
+        }
+        
+        function togglePomodoro() {
+            const btn = document.getElementById('pomo-btn');
+            if(!isRunning) {
+                isRunning = true;
+                btn.innerHTML = `<i class="fa-solid fa-pause"></i> PAUSAR`;
+                startPomodoro();
+            } else {
+                isRunning = false;
+                btn.innerHTML = `<i class="fa-solid fa-play"></i> INICIAR`;
+                clearInterval(pomodoroInterval);
+            }
+        }
+        
+        function startPomodoro() {
+            pomodoroInterval = setInterval(() => {
+                if(pomodoroTime > 0) {
+                    pomodoroTime--;
+                    const minutes = Math.floor(pomodoroTime / 60);
+                    const seconds = pomodoroTime % 60;
+                    document.getElementById('pomo-time').textContent = `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+                } else {
+                    clearInterval(pomodoroInterval);
+                    alert("Sessão finalizada! Parabéns! 🎉");
+                }
+            }, 1000);
+        }
+        
+        function addTask() {
+            alert("Nova tarefa adicionada (Simulação)");
+            loadDashboardData();
+        }
+        
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if(e.key === "/" && document.getElementById('main-app').classList.contains('hidden') === false) {
+                e.preventDefault();
+                alert("Busca global ativada (Simulação)");
+            }
+        });
+        
+        // Initialize
+        window.onload = function() {
+            // Show login by default
+            showLoginPage();
+            
+            // Make it beautiful on mobile too
+            console.log("%cNexusStudy carregado com sucesso! ✨", "color: #a5b4fc; font-size: 14px; font-weight: bold");
+        };
+    </script>
+</body>
+</html>
